@@ -162,4 +162,55 @@
       { phase: "cyan", link: "m18_cyan", points: [[967, 600], [967, 720], [1563, 720], [1563, 590]] },
     ],
   });
+
+// CHAMBER 19 — Singularity Rail
+  reg({
+    id: "c19", code: "CHAMBER 19", name: "Singularity Rail",
+    subtitle: "Four harmonic seals converge on a single grand monochord rail.",
+    hint: "Lock 1:2, 2:3, 3:4, and 4:5 on the Singularity Rail to shatter the penultimate lock!",
+    worldW: 2140, worldH: 830, spawn: { x: 95, y: 560 },
+    sealsRequired: ["red", "amber", "cyan"],
+    platforms: [
+      { x: 20, y: 610, w: 340, h: 220, style: "steel" },
+      { x: 540, y: 550, w: 680, h: 280, style: "steel" },
+      { x: 1400, y: 560, w: 720, h: 270, style: "steel" },
+      { x: 1400, y: 285, w: 720, h: 26, style: "beam" },
+      { x: 380, y: 585, w: 135, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1240, y: 555, w: 135, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: -20, y: 0, w: 40, h: 830, style: "wall" },
+      { x: 2110, y: 0, w: 50, h: 830, style: "wall" },
+    ],
+    fractures: [
+      { id: "f19a", x: 360, y: 620, w: 90, h: 22 }, { id: "f19b", x: 450, y: 620, w: 90, h: 22 },
+      { id: "f19c", x: 1220, y: 600, w: 90, h: 22 }, { id: "f19d", x: 1310, y: 600, w: 90, h: 22 },
+    ],
+    barriers: [
+      { id: "b19_a1", x: 1510, y: 311, w: 26, h: 249, phase: "amber", group: 1 },
+      { id: "b19_c1", x: 1595, y: 311, w: 26, h: 249, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b19_r1", x: 1680, y: 311, w: 26, h: 249, phase: "red", link: "m19_4" },
+    ],
+    switches: [
+      { id: "sw19_c1", x: 240, y: 610, phase: "cyan", label: "CRYO FLOW" },
+      { id: "sw19_a1", x: 1445, y: 560, phase: "amber", label: "AMBER I ↔ II" },
+    ],
+    monochords: [
+      { id: "m19_main", name: "Singularity Master Rail", x: 705, y: 482, w: 300, bridgePos: 0.78, baseFreq: 196,
+        targets: [
+          t("m19_1", "red", 1, 2, "1 : 2  (Red)"),
+          t("m19_2", "amber", 2, 3, "2 : 3  (Amber)"),
+          t("m19_3", "cyan", 3, 4, "3 : 4  (Cyan)"),
+          t("m19_4", "red", 4, 5, "4 : 5  (Seal)"),
+        ] },
+    ],
+    checkpoints: [{ id: "cp19", x: 610, y: 550 }],
+    exit: { x: 1960, y: 498 },
+    props: [
+      { type: "canister", x: 80, y: 610 }, { type: "canister", x: 1120, y: 550 },
+      { type: "lamp", x: 855, y: 330 }, { type: "lamp", x: 1955, y: 390 },
+    ],
+    pipes: [
+      { phase: "red", link: "m19_4", points: [[855, 500], [855, 690], [1693, 690], [1693, 560]] },
+      { phase: "cyan", link: "m19_3", points: [[855, 500], [855, 660], [1608, 660], [1608, 560]] },
+    ],
+  });
 })();
