@@ -52,4 +52,50 @@
       { phase: "red", link: "m11_red", points: [[795, 470], [795, 495], [1468, 495], [1468, 360]] },
     ],
   });
+
+// CHAMBER 12 — Mirror Harmonics
+  reg({
+    id: "c12", code: "CHAMBER 12", name: "Mirror Harmonics",
+    subtitle: "Inverse ratios mirror each other: 1 : 2 sits at 1/3, while 2 : 1 sits at 2/3.",
+    hint: "Tune CYAN to 1 : 2 on the west mirror and RED to 2 : 1 on the east mirror.",
+    worldW: 2040, worldH: 790, spawn: { x: 960, y: 470 },
+    sealsRequired: ["red", "cyan"],
+    platforms: [
+      { x: 780, y: 530, w: 460, h: 260, style: "steel" },
+      { x: 60, y: 550, w: 500, h: 240, style: "steel" },
+      { x: 1460, y: 550, w: 560, h: 240, style: "steel" },
+      { x: 1460, y: 270, w: 560, h: 26, style: "beam" },
+      { x: 585, y: 530, w: 170, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1265, y: 530, w: 170, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: -20, y: 0, w: 40, h: 790, style: "wall" },
+      { x: 2010, y: 0, w: 50, h: 790, style: "wall" },
+    ],
+    fractures: [
+      { id: "f12a", x: 560, y: 580, w: 110, h: 22 }, { id: "f12b", x: 670, y: 580, w: 110, h: 22 },
+      { id: "f12c", x: 1240, y: 580, w: 110, h: 22 }, { id: "f12d", x: 1350, y: 580, w: 110, h: 22 },
+    ],
+    barriers: [
+      { id: "b12_c1", x: 1580, y: 296, w: 26, h: 254, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b12_r1", x: 1680, y: 296, w: 26, h: 254, phase: "red", link: "m12_red" },
+    ],
+    switches: [
+      { id: "sw12_c1", x: 840, y: 530, phase: "cyan", label: "CRYO FLOW" },
+    ],
+    monochords: [
+      { id: "m12_w", name: "West Mirror Array", x: 210, y: 482, w: 195, bridgePos: 0.75, baseFreq: 261.6,
+        targets: [t("m12_cyan", "cyan", 1, 2, "1 : 2  (West)")] },
+      { id: "m12_e", name: "Center Mirror Array", x: 930, y: 462, w: 195, bridgePos: 0.22, baseFreq: 196,
+        targets: [t("m12_red", "red", 2, 1, "2 : 1  (Mirror)")] },
+    ],
+    checkpoints: [{ id: "cp12", x: 1020, y: 530 }],
+    exit: { x: 1895, y: 488 },
+    props: [
+      { type: "canister", x: 115, y: 550 }, { type: "canister", x: 1510, y: 550 },
+      { type: "lamp", x: 1010, y: 360 }, { type: "lamp", x: 1875, y: 390 },
+    ],
+    pipes: [
+      { phase: "red", link: "m12_red", points: [[1027, 480], [1027, 670], [1693, 670], [1693, 550]] },
+      { phase: "cyan", link: "m12_cyan", points: [[307, 500], [307, 700], [1593, 700], [1593, 550]] },
+    ],
+  });
 })();
