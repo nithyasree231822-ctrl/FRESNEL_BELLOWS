@@ -213,4 +213,70 @@
       { phase: "cyan", link: "m19_3", points: [[855, 500], [855, 660], [1608, 660], [1608, 560]] },
     ],
   });
+
+// CHAMBER 20 — Fresnel Bellows Core (Grand Finale!)
+  reg({
+    id: "c20", code: "CHAMBER 20", name: "Fresnel Bellows Core",
+    subtitle: "FINAL CHAMBER — Harmonize the entire cryogenic vault and awaken the Aurora Core!",
+    hint: "Unite RED 4:5, CYAN 3:5, and AMBER 2:3 across the grand cathedral bridges!",
+    worldW: 2660, worldH: 880, spawn: { x: 95, y: 590 },
+    sealsRequired: ["red", "amber", "cyan"],
+    platforms: [
+      { x: 20, y: 640, w: 340, h: 240, style: "steel" },
+      { x: 540, y: 580, w: 380, h: 300, style: "steel" },
+      { x: 560, y: 330, w: 340, h: 24, style: "ice" },
+      { x: 1120, y: 530, w: 460, h: 350, style: "steel" },
+      { x: 1200, y: 280, w: 300, h: 24, style: "ice" },
+      { x: 1620, y: 530, w: 130, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1790, y: 530, w: 130, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1960, y: 580, w: 680, h: 300, style: "steel" },
+      { x: 1960, y: 295, w: 680, h: 26, style: "beam" },
+      { x: -20, y: 0, w: 40, h: 880, style: "wall" },
+      { x: 2630, y: 0, w: 50, h: 880, style: "wall" },
+    ],
+    fractures: [
+      { id: "f20a", x: 360, y: 640, w: 90, h: 22 }, { id: "f20b", x: 450, y: 640, w: 90, h: 22 },
+      { id: "f20c", x: 920, y: 580, w: 100, h: 22 }, { id: "f20d", x: 1020, y: 580, w: 100, h: 22 },
+      { id: "f20e", x: 1580, y: 660, w: 126, h: 22 }, { id: "f20f", x: 1706, y: 660, w: 126, h: 22 },
+      { id: "f20g", x: 1832, y: 660, w: 128, h: 22 },
+    ],
+    movingPlatforms: [
+      { id: "mp20_1", x: 940, y: 495, w: 92, h: 18, x1: 940, y1: 560, x2: 940, y2: 345, speed: 0.50 },
+      { id: "mp20_2", x: 1540, y: 470, w: 88, h: 18, x1: 1540, y1: 520, x2: 1540, y2: 295, speed: 0.50 },
+      { id: "mp20_3", x: 1660, y: 395, w: 120, h: 18, x1: 1625, y1: 395, x2: 1835, y2: 395, speed: 0.48 },
+    ],
+    barriers: [
+      { id: "b20_a1", x: 2050, y: 321, w: 26, h: 259, phase: "amber", group: 1 },
+      { id: "b20_c1", x: 2135, y: 321, w: 26, h: 259, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b20_r1", x: 2220, y: 321, w: 26, h: 259, phase: "red", link: "m20_red" },
+      { id: "b20_a2", x: 1320, y: 304, w: 24, h: 226, phase: "amber", group: 2 },
+    ],
+    switches: [
+      { id: "sw20_a1", x: 185, y: 640, phase: "amber", label: "AMBER I ↔ II" },
+      { id: "sw20_c1", x: 1170, y: 530, phase: "cyan", label: "CRYO FLOW" },
+      { id: "sw20_a2", x: 2005, y: 580, phase: "amber", label: "AMBER I ↔ II" },
+    ],
+    monochords: [
+      { id: "m20_r", name: "Core Thermal Choir", x: 635, y: 512, w: 200, bridgePos: 0.22, baseFreq: 196,
+        targets: [t("m20_red", "red", 4, 5, "4 : 5  (Red)")] },
+      { id: "m20_c", name: "Core Cryo Condenser", x: 635, y: 262, w: 200, bridgePos: 0.18, baseFreq: 246.94,
+        targets: [t("m20_cyan", "cyan", 3, 5, "3 : 5  (Cyan)")] },
+      { id: "m20_a", name: "Aurora Crown Monochord", x: 1240, y: 212, w: 220, bridgePos: 0.72, baseFreq: 220,
+        targets: [t("m20_amb", "amber", 2, 3, "2 : 3  (Amber)")] },
+    ],
+    checkpoints: [
+      { id: "cp20a", x: 585, y: 580 }, { id: "cp20b", x: 1475, y: 530 }, { id: "cp20c", x: 2025, y: 580 },
+    ],
+    exit: { x: 2460, y: 518 },
+    props: [
+      { type: "canister", x: 80, y: 640 }, { type: "canister", x: 850, y: 580 },
+      { type: "canister", x: 1350, y: 530 }, { type: "canister", x: 2330, y: 580 },
+      { type: "lamp", x: 735, y: 190 }, { type: "lamp", x: 1350, y: 150 }, { type: "lamp", x: 2440, y: 400 },
+    ],
+    pipes: [
+      { phase: "red", link: "m20_red", points: [[735, 530], [735, 730], [2233, 730], [2233, 580]] },
+      { phase: "cyan", link: "m20_cyan", points: [[735, 280], [735, 195], [2148, 195], [2148, 321]] },
+      { phase: "amber", link: "m20_amb", points: [[1350, 230], [1350, 235], [2063, 235], [2063, 321]] },
+    ],
+  });
 })();
