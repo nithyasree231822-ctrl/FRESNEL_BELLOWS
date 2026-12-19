@@ -118,4 +118,56 @@
       { phase: "amber", link: "m7_amb", points: [[1012, 480], [1012, 640], [1673, 640], [1673, 590]] },
     ],
   });
+
+// CHAMBER 08 — Phase Lattice
+  reg({
+    id: "c8", code: "CHAMBER 08", name: "Phase Lattice",
+    subtitle: "Weave between alternating Amber SET I and SET II gates while activating Cyan 3 : 5.",
+    hint: "Use Amber switches in rhythm to unlock the upper Cryo valve.",
+    worldW: 2020, worldH: 810, spawn: { x: 95, y: 560 },
+    sealsRequired: ["amber", "cyan"],
+    platforms: [
+      { x: 20, y: 610, w: 500, h: 200, style: "steel" },
+      { x: 640, y: 610, w: 500, h: 200, style: "steel" },
+      { x: 660, y: 375, w: 460, h: 24, style: "ice" },
+      { x: 1260, y: 550, w: 120, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1460, y: 590, w: 540, h: 220, style: "steel" },
+      { x: 1460, y: 315, w: 540, h: 26, style: "beam" },
+      { x: 520, y: 495, w: 100, h: 22, style: "ice" },
+      { x: -20, y: 0, w: 40, h: 810, style: "wall" },
+      { x: 1990, y: 0, w: 50, h: 810, style: "wall" },
+    ],
+    fractures: [
+      { id: "f8a", x: 520, y: 610, w: 60, h: 22 }, { id: "f8b", x: 580, y: 610, w: 60, h: 22 },
+      { id: "f8c", x: 1140, y: 610, w: 80, h: 22 }, { id: "f8d", x: 1220, y: 610, w: 80, h: 22 },
+      { id: "f8e", x: 1300, y: 610, w: 80, h: 22 }, { id: "f8f", x: 1380, y: 610, w: 80, h: 22 },
+    ],
+    movingPlatforms: [
+      { id: "mp8_1", x: 1135, y: 500, w: 80, h: 18, x1: 1135, y1: 585, x2: 1135, y2: 390, speed: 0.48 },
+    ],
+    barriers: [
+      { id: "b8_a1", x: 760, y: 400, w: 26, h: 210, phase: "amber", group: 1 },
+      { id: "b8_a2", x: 960, y: 400, w: 26, h: 210, phase: "amber", group: 2 },
+      { id: "b8_c1", x: 1620, y: 341, w: 26, h: 249, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b8_a3", x: 1710, y: 341, w: 26, h: 249, phase: "amber", group: 1 },
+    ],
+    switches: [
+      { id: "sw8_a1", x: 320, y: 610, phase: "amber", label: "AMBER I ↔ II" },
+      { id: "sw8_a2", x: 860, y: 610, phase: "amber", label: "AMBER I ↔ II" },
+      { id: "sw8_a3", x: 1525, y: 590, phase: "amber", label: "AMBER I ↔ II" },
+    ],
+    monochords: [
+      { id: "m8_c", name: "Lattice Cryo Resonator", x: 780, y: 307, w: 200, bridgePos: 0.72, baseFreq: 246.94,
+        targets: [t("m8_cyan", "cyan", 3, 5, "3 : 5  (Cyan)")] },
+    ],
+    checkpoints: [{ id: "cp8", x: 690, y: 375 }],
+    exit: { x: 1865, y: 528 },
+    props: [
+      { type: "canister", x: 85, y: 610 }, { type: "canister", x: 1080, y: 610 },
+      { type: "lamp", x: 880, y: 225 }, { type: "lamp", x: 1840, y: 430 },
+    ],
+    pipes: [
+      { phase: "cyan", link: "m8_cyan", points: [[880, 325], [880, 250], [1633, 250], [1633, 341]] },
+    ],
+  });
 })();
