@@ -173,4 +173,68 @@
       { phase: "red", link: "m3_red", points: [[967, 297], [967, 230], [1634, 230], [1634, 296]] },
     ],
   });
+
+// CHAMBER 04 — The Fresnel Triplet
+  reg({
+    id: "c4", code: "CHAMBER 04", name: "The Fresnel Triplet",
+    subtitle: "One master string governs all three phases. Tune, cross, and alternate cleanly.",
+    hint: "The central array holds RED (1:2), AMBER (2:3), and CYAN (1:3) targets.",
+    worldW: 2040, worldH: 820, spawn: { x: 100, y: 560 },
+    sealsRequired: ["red", "amber", "cyan"],
+    platforms: [
+      { x: 20, y: 610, w: 460, h: 210, style: "steel" },
+      { x: 640, y: 530, w: 500, h: 290, style: "steel" },
+      { x: 680, y: 320, w: 420, h: 24, style: "ice" },
+      { x: 495, y: 565, w: 120, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1140, y: 530, w: 110, h: 22, style: "ice" },
+      { x: 1380, y: 530, w: 630, h: 290, style: "steel" },
+      { x: 1265, y: 500, w: 95, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1380, y: 265, w: 630, h: 26, style: "beam" },
+      { x: 590, y: 425, w: 80, h: 22, style: "ice" },
+      { x: -20, y: 0, w: 40, h: 820, style: "wall" },
+      { x: 2010, y: 0, w: 50, h: 820, style: "wall" },
+    ],
+    fractures: [
+      { id: "f4a", x: 480, y: 610, w: 80, h: 22 },
+      { id: "f4b", x: 560, y: 610, w: 80, h: 22 },
+      { id: "f4c", x: 1250, y: 530, w: 65, h: 22 },
+      { id: "f4d", x: 1315, y: 530, w: 65, h: 22 },
+    ],
+    movingPlatforms: [
+      { id: "mp4_1", x: 1090, y: 430, w: 95, h: 18, x1: 1090, y1: 505, x2: 1090, y2: 335, speed: 0.45 },
+    ],
+    barriers: [
+      { id: "b4_a1", x: 1470, y: 291, w: 26, h: 239, phase: "amber", group: 1 },
+      { id: "b4_c1", x: 1560, y: 291, w: 26, h: 239, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b4_r1", x: 1650, y: 291, w: 26, h: 239, phase: "red", link: "m4_red" },
+      { id: "b4_a2", x: 890, y: 155, w: 24, h: 165, phase: "amber", group: 2 },
+    ],
+    switches: [
+      { id: "sw4_a1", x: 150, y: 610, phase: "amber", label: "AMBER I ↔ II" },
+      { id: "sw4_c1", x: 740, y: 320, phase: "cyan", label: "CRYO FLOW" },
+      { id: "sw4_a2", x: 1415, y: 530, phase: "amber", label: "AMBER I ↔ II" },
+    ],
+    monochords: [
+      { id: "m4_main", name: "Triplet Master Monochord", x: 790, y: 462, w: 220, bridgePos: 0.62, baseFreq: 196,
+        targets: [
+          t("m4_red", "red", 1, 2, "1 : 2  (Red)"),
+          t("m4_amb", "amber", 2, 3, "2 : 3  (Amber)"),
+          t("m4_cyan", "cyan", 1, 3, "1 : 3  (Cyan)"),
+        ] },
+      { id: "m4_sub", name: "Auxiliary Cryo Valve", x: 245, y: 542, w: 170, bridgePos: 0.5, baseFreq: 261.6,
+        targets: [t("m4_cyan_aux", "cyan", 1, 2, "1 : 2  (Cyan)")] },
+    ],
+    checkpoints: [{ id: "cp4", x: 705, y: 530 }, { id: "cp4b", x: 1015, y: 320 }],
+    exit: { x: 1855, y: 468 },
+    props: [
+      { type: "canister", x: 70, y: 610 }, { type: "canister", x: 1075, y: 530 },
+      { type: "canister", x: 1745, y: 530 }, { type: "lamp", x: 900, y: 380 },
+      { type: "lamp", x: 1820, y: 380 },
+    ],
+    pipes: [
+      { phase: "red", link: "m4_red", points: [[900, 480], [900, 620], [1663, 620], [1663, 530]] },
+      { phase: "cyan", link: "m4_cyan", points: [[900, 480], [900, 585], [1573, 585], [1573, 530]] },
+      { phase: "amber", link: "m4_amb", points: [[900, 480], [900, 655], [1483, 655], [1483, 530]] },
+    ],
+  });
 })();
