@@ -68,4 +68,54 @@
       { phase: "amber", link: "m6_amb", points: [[1230, 240], [1230, 205], [1873, 205], [1873, 311]] },
     ],
   });
+
+// CHAMBER 07 — Pendulum Frostbridge
+  reg({
+    id: "c7", code: "CHAMBER 07", name: "Pendulum Frostbridge",
+    subtitle: "Dual opposing ferries glide across a wide brittle basin.",
+    hint: "Ride the twin ferries cleanly. Tune RED 1 : 3 and AMBER 2 : 3.",
+    worldW: 2060, worldH: 790, spawn: { x: 90, y: 540 },
+    sealsRequired: ["red", "amber"],
+    platforms: [
+      { x: 20, y: 590, w: 340, h: 200, style: "steel" },
+      { x: 860, y: 530, w: 320, h: 260, style: "steel" },
+      { x: 1580, y: 590, w: 460, h: 200, style: "steel" },
+      { x: 1580, y: 310, w: 460, h: 26, style: "beam" },
+      { x: -20, y: 0, w: 40, h: 790, style: "wall" },
+      { x: 2030, y: 0, w: 50, h: 790, style: "wall" },
+    ],
+    fractures: [
+      { id: "f7a", x: 360, y: 590, w: 125, h: 22 }, { id: "f7b", x: 485, y: 590, w: 125, h: 22 },
+      { id: "f7c", x: 610, y: 590, w: 125, h: 22 }, { id: "f7d", x: 735, y: 590, w: 125, h: 22 },
+      { id: "f7e", x: 1180, y: 590, w: 133, h: 22 }, { id: "f7f", x: 1313, y: 590, w: 133, h: 22 },
+      { id: "f7g", x: 1446, y: 590, w: 134, h: 22 },
+    ],
+    movingPlatforms: [
+      { id: "mp7_1", x: 390, y: 500, w: 115, h: 20, x1: 375, y1: 500, x2: 715, y2: 500, speed: 0.45 },
+      { id: "mp7_2", x: 1420, y: 495, w: 115, h: 20, x1: 1440, y1: 495, x2: 1200, y2: 495, speed: 0.48 },
+    ],
+    barriers: [
+      { id: "b7_a1", x: 1660, y: 336, w: 26, h: 254, phase: "amber", group: 1 },
+      { id: "b7_r1", x: 1745, y: 336, w: 26, h: 254, phase: "red", link: "m7_red" },
+    ],
+    switches: [
+      { id: "sw7_a1", x: 1615, y: 590, phase: "amber", label: "AMBER I ↔ II" },
+    ],
+    monochords: [
+      { id: "m7_red", name: "Pendulum Thermal Rail", x: 150, y: 522, w: 175, bridgePos: 0.72, baseFreq: 196,
+        targets: [t("m7_red", "red", 1, 3, "1 : 3  (Red)")] },
+      { id: "m7_amb", name: "Basin Pulse Rail", x: 920, y: 462, w: 185, bridgePos: 0.18, baseFreq: 220,
+        targets: [t("m7_amb", "amber", 2, 3, "2 : 3  (Amber)")] },
+    ],
+    checkpoints: [{ id: "cp7", x: 1090, y: 530 }],
+    exit: { x: 1900, y: 528 },
+    props: [
+      { type: "canister", x: 80, y: 590 }, { type: "canister", x: 895, y: 530 },
+      { type: "lamp", x: 600, y: 350 }, { type: "lamp", x: 1380, y: 350 }, { type: "lamp", x: 1890, y: 430 },
+    ],
+    pipes: [
+      { phase: "red", link: "m7_red", points: [[237, 540], [237, 670], [1758, 670], [1758, 590]] },
+      { phase: "amber", link: "m7_amb", points: [[1012, 480], [1012, 640], [1673, 640], [1673, 590]] },
+    ],
+  });
 })();
