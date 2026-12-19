@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRESNEL BELLOWS — Cryogenic Monochord Vault</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" aria-label="Fresnel Bellows 2D Puzzle-Platformer"></canvas>
+
+    <!-- Ambient frost vignette -->
+    <div class="frost-vignette" aria-hidden="true"></div>
+
+    <!-- Top HUD -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="hud-brand">
+          <span class="fresnel-dot"></span>
+          <span id="hud-level-code">CHAMBER 01</span>
+        </div>
+        <div id="hud-level-name" class="hud-level-name">The Tuning Vestibule</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="phase-pill phase-red" id="pill-red" title="Red Phase (Ratio Lock): Open while linked switch or monochord matches the exact red ratio.">
+          <span class="pip"></span>
+          <span class="label">RED</span>
+          <span class="state" id="state-red">LOCKED</span>
+        </div>
+        <div class="phase-pill phase-amber" id="pill-amber" title="Amber Phase (Pulse Toggle): Every Amber pluck/switch toggles Group I ↔ II.">
+          <span class="pip"></span>
+          <span class="label">AMBER</span>
+          <span class="state" id="state-amber">SET I</span>
+        </div>
+        <div class="phase-pill phase-cyan" id="pill-cyan" title="Cyan Phase (Cryo Flow): HIGH opens Cyan walls & freezes Cyan phantom platforms.">
+          <span class="pip"></span>
+          <span class="label">CYAN</span>
+          <span class="state" id="state-cyan">LOW</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="seal-meter" title="Vault Exit Seals">
+          <span class="seal-label">SEALS</span>
+          <span id="hud-seals" class="seal-pips"></span>
+        </div>
+        <button id="btn-help" class="hud-btn" title="Controls & Phase Guide (H)">?</button>
+        <button id="btn-mute" class="hud-btn" title="Toggle Audio (M)">♪</button>
+        <button id="btn-levels" class="hud-btn" title="Select Chamber">≡</button>
+        <button id="btn-reset" class="hud-btn" title="Restart Chamber (R)">↺</button>
+      </div>
+    </header>
+
+    <!-- Floating objective / hint banner -->
+    <div id="objective-banner" class="objective-banner hidden">
+      <span id="objective-text"></span>
+    </div>
+
+    <!-- Contextual interaction prompt -->
+    <div id="interact-prompt" class="interact-prompt hidden">
+      <span class="key-badge" id="prompt-key">E</span>
+      <span id="prompt-text">Tune Monochord</span>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Monochord Tuning Console (opens when pressing E at an array) -->
+    <section id="monochord-panel" class="monochord-panel hidden" aria-label="Frost-Valve Monochord Tuner">
+      <div class="mono-header">
+        <div>
+          <div class="mono-eyebrow" id="mono-eyebrow">FROST-VALVE MONOCHORD ARRAY</div>
+          <h3 id="mono-title">Primary Harmonic Valve</h3>
+        </div>
+        <div class="mono-header-right">
+          <div class="mono-target-chip" id="mono-target-chip">
+            TARGET <strong id="mono-target-ratio">1 : 2</strong>
+          </div>
+          <button id="mono-close" class="hud-btn" title="Exit Tuner (Esc / E)">✕</button>
+        </div>
+      </div>
+
+      <div class="mono-canvas-wrap">
+        <canvas id="mono-canvas" width="760" height="170"></canvas>
+      </div>
+
+      <div class="mono-telemetry">
+        <div class="mono-metric">
+          <span class="m-label">CURRENT SPLIT</span>
+          <span class="m-val" id="mono-current-ratio">1 : 1</span>
+        </div>
+        <div class="mono-metric">
+          <span class="m-label">SEGMENTS (L₁ / L₂)</span>
+          <span class="m-val" id="mono-lengths">0.50 / 0.50</span>
+        </div>
+        <div class="mono-metric">
+          <span class="m-label">PITCH RATIO (f₁ : f₂)</span>
+          <span class="m-val" id="mono-freq">220 Hz : 220 Hz</span>
+        </div>
+        <div class="mono-metric mono-status-wrap">
+          <span class="m-label">RESONANCE</span>
+          <span class="m-val" id="mono-status">OFF-RATIO</span>
+        </div>
+      </div>
+
+      <div class="mono-targets-row" id="mono-targets-row"></div>
+
+      <div class="mono-controls-row">
+        <div class="mono-slider-group">
+          <span class="kbd">A / D</span> or <span class="kbd">← / →</span> Move Bridge
+          <span class="sep">•</span>
+          <span class="kbd">Shift</span> Fine Tune
+          <span class="sep">•</span>
+          Drag on String
+        </div>
+        <div class="mono-action-btns">
+          <button id="mono-nudge-left" class="pill-btn" type="button">◀ Nudge</button>
+          <button id="mono-pluck" class="pill-btn primary" type="button">PLUCK &amp; LOCK [F / Space]</button>
+          <button id="mono-nudge-right" class="pill-btn" type="button">Nudge ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom minimal controls bar -->
+    <footer id="controls-bar" class="controls-bar hidden">
+      <span><kbd>A</kbd><kbd>D</kbd> Move</span>
+      <span><kbd>W</kbd>/<kbd>Space</kbd> Jump</span>
+      <span><kbd>E</kbd> Interact / Tune</span>
+      <span><kbd>F</kbd> Pluck String</span>
+      <span><kbd>R</kbd> Restart</span>
+      <span><kbd>H</kbd> Guide</span>
+    </footer>
+
+    <!-- Title Screen Overlay -->
+    <div id="title-overlay" class="overlay">
+      <div class="title-card">
+        <div class="fresnel-emblem" aria-hidden="true">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="string-line"></div>
+          <div class="core"></div>
+        </div>
+        <p class="eyebrow">CRYOGENIC ACOUSTIC ARCHIVE // SECTOR 09</p>
+        <h1 class="game-title">FRESNEL <span>BELLOWS</span></h1>
+        <p class="tagline">
+          Descend into a sealed cryogenic storage vault. Slide movable bridges across
+          frost-valve monochord arrays, divide vibrating strings into exact harmonic ratios,
+          and harmonize three barrier phases to unseal the exit iris.
+        </p>
+
+        <div class="phase-legend-mini">
+          <div class="legend-card red">
+            <strong>RED — SOLID LOCK</strong>
+            <span>Opens only while its linked ratio or valve is actively matched.</span>
+          </div>
+          <div class="legend-card amber">
+            <strong>AMBER — PULSE TOGGLE</strong>
+            <span>Plucking or switching alternates all Amber barriers: SET I ↔ SET II.</span>
+          </div>
+          <div class="legend-card cyan">
+            <strong>CYAN — CRYO FLOW</strong>
+            <span>HIGH opens Cyan walls and freezes dashed Cyan phantom platforms solid.</span>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-start" class="btn-primary">ENTER THE VAULT</button>
+          <button id="btn-continue" class="btn-secondary hidden">CONTINUE</button>
+          <button id="btn-title-levels" class="btn-secondary">CHAMBERS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Select Overlay -->
+    <div id="levels-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Select Vault Chamber</h2>
+          <button id="btn-levels-close" class="hud-btn">✕</button>
+        </div>
+        <div id="levels-grid" class="levels-grid"></div>
+      </div>
+    </div>
+
+    <!-- Help / Guide Overlay -->
+    <div id="help-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Vault Operator Manual</h2>
+          <button id="btn-help-close" class="hud-btn">✕</button>
+        </div>
+        <div class="help-columns">
+          <div>
+            <h3>Movement &amp; Actions</h3>
+            <ul class="manual-list">
+              <li><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> — Run smoothly across cryo-steel &amp; bridges</li>
+              <li><kbd>W</kbd>, <kbd>↑</kbd>, or <kbd>Space</kbd> — Variable-height jump (coyote &amp; buffer enabled)</li>
+              <li><kbd>E</kbd> — Open a Monochord Tuner or flip an interactive valve switch</li>
+              <li><kbd>F</kbd> — Quick-pluck the nearest monochord string</li>
+              <li><kbd>R</kbd> — Restart chamber (preserves unlocked chamber progress)</li>
+              <li><kbd>M</kbd> — Mute / unmute procedural Web Audio harmonics</li>
+            </ul>
+            <h3>Monochord Ratios</h3>
+            <p class="manual-note">
+              A movable bridge splits a tensioned string of total length <strong>1</strong> into two
+              vibrating segments <strong>L₁</strong> and <strong>L₂</strong>. Shorter segments vibrate
+              faster! Align the ratio <strong>L₁ : L₂</strong> to match the glowing phase target
+              (e.g., <strong>1 : 2</strong> puts the bridge at <strong>1/3</strong> of the rail,
+              producing an octave + fifth harmonic).
+            </p>
+          </div>
+          <div>
+            <h3>Three Barrier Phases</h3>
+            <ul class="manual-list phases">
+              <li><span class="dot red"></span><strong>RED (Ratio Lock):</strong> Solid crimson walls retract only while their linked ratio matches or pressure switch is held.</li>
+              <li><span class="dot amber"></span><strong>AMBER (Pulse Toggle):</strong> Alternating barriers labeled <strong>I</strong> and <strong>II</strong>. Each Amber pluck/switch flips both sets globally.</li>
+              <li><span class="dot cyan"></span><strong>CYAN (Cryo Flow):</strong> When LOW, Cyan walls block and Cyan platforms stay vapor. Switch HIGH to open walls and freeze solid ice platforms.</li>
+            </ul>
+            <h3>Vault Hazards</h3>
+            <ul class="manual-list">
+              <li><strong>Brittle Frost Fractures:</strong> Crystalline cracked floors shatter briefly under your weight. Leap over them or sprint across quickly before they collapse!</li>
+              <li><strong>Checkpoints:</strong> Glowing obelisks lock your respawn point inside larger chambers.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-help-ok" class="btn-primary">RESUME</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chamber Clear Overlay -->
+    <div id="clear-overlay" class="overlay hidden">
+      <div class="modal-card clear-card">
+        <p class="eyebrow" id="clear-eyebrow">CHAMBER UNSEALED</p>
+        <h2 id="clear-title">The Tuning Vestibule</h2>
+        <div class="clear-stats">
+          <div><span class="cs-label">TIME</span><span class="cs-val" id="clear-time">00:00</span></div>
+          <div><span class="cs-label">PLUCKS</span><span class="cs-val" id="clear-plucks">0</span></div>
+          <div><span class="cs-label">RESPAWNS</span><span class="cs-val" id="clear-deaths">0</span></div>
+        </div>
+        <p class="clear-note" id="clear-note"></p>
+        <div class="title-actions">
+          <button id="btn-next-level" class="btn-primary">NEXT CHAMBER</button>
+          <button id="btn-replay-level" class="btn-secondary">REPLAY</button>
+          <button id="btn-clear-levels" class="btn-secondary">CHAMBERS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/audio.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
