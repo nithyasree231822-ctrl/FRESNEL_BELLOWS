@@ -149,4 +149,58 @@
       { phase: "amber", link: "m13_amb", points: [[1062, 500], [1062, 650], [1768, 650], [1768, 590]] },
     ],
   });
+
+// CHAMBER 14 — Dual-Bellows Relay
+  reg({
+    id: "c14", code: "CHAMBER 14", name: "Dual-Bellows Relay",
+    subtitle: "Relay power across three harmonic islands with sweeping cryo-bridges.",
+    hint: "Lock RED 3 : 5, CYAN 1 : 4, and AMBER 2 : 3 to unseal the east relay gate.",
+    worldW: 2300, worldH: 830, spawn: { x: 95, y: 560 },
+    sealsRequired: ["red", "amber", "cyan"],
+    platforms: [
+      { x: 20, y: 610, w: 340, h: 220, style: "steel" },
+      { x: 600, y: 560, w: 360, h: 270, style: "steel" },
+      { x: 1200, y: 520, w: 360, h: 310, style: "steel" },
+      { x: 1780, y: 580, w: 500, h: 250, style: "steel" },
+      { x: 1780, y: 310, w: 500, h: 26, style: "beam" },
+      { x: 405, y: 585, w: 155, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1005, y: 535, w: 155, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: -20, y: 0, w: 40, h: 830, style: "wall" },
+      { x: 2270, y: 0, w: 50, h: 830, style: "wall" },
+    ],
+    movingPlatforms: [
+      { id: "mp14_1", x: 1580, y: 490, w: 120, h: 20, x1: 1575, y1: 490, x2: 1665, y2: 550, speed: 0.48 },
+    ],
+    fractures: [
+      { id: "f14a", x: 360, y: 625, w: 120, h: 22 }, { id: "f14b", x: 480, y: 625, w: 120, h: 22 },
+      { id: "f14c", x: 960, y: 585, w: 120, h: 22 }, { id: "f14d", x: 1080, y: 585, w: 120, h: 22 },
+    ],
+    barriers: [
+      { id: "b14_a1", x: 1850, y: 336, w: 26, h: 244, phase: "amber", group: 1 },
+      { id: "b14_c1", x: 1930, y: 336, w: 26, h: 244, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b14_r1", x: 2010, y: 336, w: 26, h: 244, phase: "red", link: "m14_red" },
+    ],
+    switches: [
+      { id: "sw14_c1", x: 120, y: 610, phase: "cyan", label: "CRYO FLOW" },
+      { id: "sw14_a1", x: 1815, y: 580, phase: "amber", label: "AMBER I ↔ II" },
+    ],
+    monochords: [
+      { id: "m14_r", name: "Relay One (Red)", x: 155, y: 542, w: 175, bridgePos: 0.72, baseFreq: 196,
+        targets: [t("m14_red", "red", 3, 5, "3 : 5  (Red)")] },
+      { id: "m14_c", name: "Relay Two (Cyan)", x: 685, y: 492, w: 190, bridgePos: 0.72, baseFreq: 246.94,
+        targets: [t("m14_cyan", "cyan", 1, 4, "1 : 4  (Cyan)")] },
+      { id: "m14_a", name: "Relay Three (Amber)", x: 1290, y: 452, w: 190, bridgePos: 0.18, baseFreq: 220,
+        targets: [t("m14_amb", "amber", 2, 3, "2 : 3  (Amber)")] },
+    ],
+    checkpoints: [{ id: "cp14a", x: 635, y: 560 }, { id: "cp14b", x: 1235, y: 520 }],
+    exit: { x: 2155, y: 518 },
+    props: [
+      { type: "canister", x: 80, y: 610 }, { type: "canister", x: 900, y: 560 },
+      { type: "canister", x: 1495, y: 520 }, { type: "lamp", x: 780, y: 360 }, { type: "lamp", x: 2155, y: 420 },
+    ],
+    pipes: [
+      { phase: "red", link: "m14_red", points: [[242, 560], [242, 700], [2023, 700], [2023, 580]] },
+      { phase: "cyan", link: "m14_cyan", points: [[780, 510], [780, 670], [1943, 670], [1943, 580]] },
+    ],
+  });
 })();
