@@ -106,4 +106,60 @@
       { phase: "cyan", link: "m17_cyan", points: [[1332, 440], [1332, 670], [1948, 670], [1948, 560]] },
     ],
   });
+
+// CHAMBER 18 — Harmonic Labyrinth
+  reg({
+    id: "c18", code: "CHAMBER 18", name: "Harmonic Labyrinth",
+    subtitle: "Layered upper and lower galleries linked by alternating Amber phase locks.",
+    hint: "Explore both decks to tune RED 3 : 4, AMBER 3 : 5, and CYAN 2 : 5.",
+    worldW: 2260, worldH: 860, spawn: { x: 90, y: 600 },
+    sealsRequired: ["red", "amber", "cyan"],
+    platforms: [
+      { x: 20, y: 650, w: 500, h: 210, style: "steel" },
+      { x: 640, y: 650, w: 500, h: 210, style: "steel" },
+      { x: 220, y: 410, w: 420, h: 24, style: "ice" },
+      { x: 740, y: 390, w: 420, h: 24, style: "ice" },
+      { x: 1280, y: 590, w: 960, h: 270, style: "steel" },
+      { x: 1280, y: 315, w: 960, h: 26, style: "beam" },
+      { x: 1155, y: 550, w: 110, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: -20, y: 0, w: 40, h: 860, style: "wall" },
+      { x: 2230, y: 0, w: 50, h: 860, style: "wall" },
+    ],
+    movingPlatforms: [
+      { id: "mp18_1", x: 135, y: 520, w: 80, h: 18, x1: 135, y1: 635, x2: 135, y2: 420, speed: 0.50 },
+      { id: "mp18_2", x: 1165, y: 470, w: 80, h: 18, x1: 1165, y1: 580, x2: 1165, y2: 400, speed: 0.48 },
+    ],
+    fractures: [
+      { id: "f18a", x: 520, y: 650, w: 60, h: 22 }, { id: "f18b", x: 580, y: 650, w: 60, h: 22 },
+      { id: "f18c", x: 640, y: 410, w: 50, h: 22 }, { id: "f18d", x: 690, y: 410, w: 50, h: 22 },
+    ],
+    barriers: [
+      { id: "b18_a1", x: 790, y: 414, w: 26, h: 236, phase: "amber", group: 1 },
+      { id: "b18_a2", x: 1460, y: 341, w: 26, h: 249, phase: "amber", group: 2 },
+      { id: "b18_c1", x: 1550, y: 341, w: 26, h: 249, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b18_r1", x: 1640, y: 341, w: 26, h: 249, phase: "red", link: "m18_red" },
+    ],
+    switches: [
+      { id: "sw18_a1", x: 460, y: 650, phase: "amber", label: "AMBER I ↔ II" },
+      { id: "sw18_a2", x: 1380, y: 590, phase: "amber", label: "AMBER I ↔ II" },
+    ],
+    monochords: [
+      { id: "m18_r", name: "Labyrinth Red Valve", x: 310, y: 342, w: 195, bridgePos: 0.72, baseFreq: 196,
+        targets: [t("m18_red", "red", 3, 4, "3 : 4  (Red)")] },
+      { id: "m18_a", name: "Labyrinth Amber Valve", x: 840, y: 322, w: 195, bridgePos: 0.72, baseFreq: 220,
+        targets: [t("m18_amb", "amber", 3, 5, "3 : 5  (Amber)")] },
+      { id: "m18_c", name: "Labyrinth Cryo Valve", x: 870, y: 582, w: 195, bridgePos: 0.72, baseFreq: 246.94,
+        targets: [t("m18_cyan", "cyan", 2, 5, "2 : 5  (Cyan)")] },
+    ],
+    checkpoints: [{ id: "cp18a", x: 255, y: 410 }, { id: "cp18b", x: 1315, y: 590 }],
+    exit: { x: 2055, y: 528 },
+    props: [
+      { type: "canister", x: 75, y: 650 }, { type: "canister", x: 1860, y: 590 },
+      { type: "lamp", x: 405, y: 260 }, { type: "lamp", x: 940, y: 250 }, { type: "lamp", x: 2045, y: 430 },
+    ],
+    pipes: [
+      { phase: "red", link: "m18_red", points: [[407, 360], [407, 220], [1653, 220], [1653, 341]] },
+      { phase: "cyan", link: "m18_cyan", points: [[967, 600], [967, 720], [1563, 720], [1563, 590]] },
+    ],
+  });
 })();
