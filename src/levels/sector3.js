@@ -98,4 +98,55 @@
       { phase: "cyan", link: "m12_cyan", points: [[307, 500], [307, 700], [1593, 700], [1593, 550]] },
     ],
   });
+
+// CHAMBER 13 — Shatter Conduit
+  reg({
+    id: "c13", code: "CHAMBER 13", name: "Shatter Conduit",
+    subtitle: "Sprint across brittle cryo-plates linking reinforced steel pylons.",
+    hint: "Do not hesitate on cracked frost! Tune RED 3 : 4 and AMBER 2 : 5.",
+    worldW: 2140, worldH: 790, spawn: { x: 95, y: 540 },
+    sealsRequired: ["red", "amber"],
+    platforms: [
+      { x: 20, y: 590, w: 320, h: 200, style: "steel" },
+      { x: 560, y: 590, w: 120, h: 200, style: "steel" },
+      { x: 920, y: 550, w: 280, h: 240, style: "steel" },
+      { x: 1420, y: 590, w: 120, h: 200, style: "steel" },
+      { x: 1680, y: 590, w: 440, h: 200, style: "steel" },
+      { x: 1680, y: 310, w: 440, h: 26, style: "beam" },
+      { x: -20, y: 0, w: 40, h: 790, style: "wall" },
+      { x: 2110, y: 0, w: 50, h: 790, style: "wall" },
+    ],
+    fractures: [
+      { id: "f13a", x: 340, y: 590, w: 74, h: 22 }, { id: "f13b", x: 414, y: 590, w: 74, h: 22 },
+      { id: "f13c", x: 488, y: 590, w: 72, h: 22 },
+      { id: "f13d", x: 680, y: 590, w: 80, h: 22 }, { id: "f13e", x: 760, y: 590, w: 80, h: 22 },
+      { id: "f13f", x: 840, y: 590, w: 80, h: 22 },
+      { id: "f13g", x: 1200, y: 590, w: 74, h: 22 }, { id: "f13h", x: 1274, y: 590, w: 74, h: 22 },
+      { id: "f13i", x: 1348, y: 590, w: 72, h: 22 },
+      { id: "f13j", x: 1540, y: 590, w: 70, h: 22 }, { id: "f13k", x: 1610, y: 590, w: 70, h: 22 },
+    ],
+    barriers: [
+      { id: "b13_a1", x: 1755, y: 336, w: 26, h: 254, phase: "amber", group: 1 },
+      { id: "b13_r1", x: 1835, y: 336, w: 26, h: 254, phase: "red", link: "m13_red" },
+    ],
+    switches: [
+      { id: "sw13_a1", x: 1475, y: 590, phase: "amber", label: "AMBER I ↔ II" },
+    ],
+    monochords: [
+      { id: "m13_r", name: "Conduit Red Array", x: 135, y: 522, w: 175, bridgePos: 0.72, baseFreq: 207.65,
+        targets: [t("m13_red", "red", 3, 4, "3 : 4  (Red)")] },
+      { id: "m13_a", name: "Pylon Amber Array", x: 965, y: 482, w: 195, bridgePos: 0.72, baseFreq: 220,
+        targets: [t("m13_amb", "amber", 2, 5, "2 : 5  (Amber)")] },
+    ],
+    checkpoints: [{ id: "cp13", x: 1145, y: 550 }],
+    exit: { x: 1995, y: 528 },
+    props: [
+      { type: "canister", x: 75, y: 590 }, { type: "canister", x: 940, y: 550 },
+      { type: "lamp", x: 620, y: 420 }, { type: "lamp", x: 1480, y: 420 }, { type: "lamp", x: 1990, y: 420 },
+    ],
+    pipes: [
+      { phase: "red", link: "m13_red", points: [[222, 540], [222, 680], [1848, 680], [1848, 590]] },
+      { phase: "amber", link: "m13_amb", points: [[1062, 500], [1062, 650], [1768, 650], [1768, 590]] },
+    ],
+  });
 })();
