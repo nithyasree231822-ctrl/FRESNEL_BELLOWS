@@ -218,4 +218,61 @@
       { phase: "red", link: "m9_red", points: [[1132, 290], [1132, 225], [1693, 225], [1693, 336]] },
     ],
   });
+
+// CHAMBER 10 — Resonator Cascade
+  reg({
+    id: "c10", code: "CHAMBER 10", name: "Resonator Cascade",
+    subtitle: "Sector II climax: harmonize 1:4 RED, 3:4 AMBER, and 1:2 CYAN across dual decks.",
+    hint: "Ride the twin lifts between decks and lock all three harmonic seals.",
+    worldW: 2260, worldH: 850, spawn: { x: 95, y: 590 },
+    sealsRequired: ["red", "amber", "cyan"],
+    platforms: [
+      { x: 20, y: 640, w: 420, h: 210, style: "steel" },
+      { x: 580, y: 570, w: 460, h: 280, style: "steel" },
+      { x: 600, y: 315, w: 420, h: 24, style: "ice" },
+      { x: 1180, y: 570, w: 300, h: 280, style: "steel" },
+      { x: 1200, y: 315, w: 260, h: 24, style: "ice" },
+      { x: 1620, y: 570, w: 620, h: 280, style: "steel" },
+      { x: 1620, y: 295, w: 620, h: 26, style: "beam" },
+      { x: 1495, y: 530, w: 110, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: -20, y: 0, w: 40, h: 850, style: "wall" },
+      { x: 2230, y: 0, w: 50, h: 850, style: "wall" },
+    ],
+    fractures: [
+      { id: "f10a", x: 440, y: 640, w: 70, h: 22 }, { id: "f10b", x: 510, y: 640, w: 70, h: 22 },
+      { id: "f10c", x: 1040, y: 570, w: 70, h: 22 }, { id: "f10d", x: 1110, y: 570, w: 70, h: 22 },
+    ],
+    movingPlatforms: [
+      { id: "mp10_1", x: 510, y: 495, w: 85, h: 18, x1: 510, y1: 560, x2: 510, y2: 330, speed: 0.48 },
+      { id: "mp10_2", x: 1090, y: 470, w: 85, h: 18, x1: 1090, y1: 560, x2: 1090, y2: 330, speed: 0.46 },
+    ],
+    barriers: [
+      { id: "b10_a1", x: 1710, y: 321, w: 26, h: 249, phase: "amber", group: 1 },
+      { id: "b10_c1", x: 1800, y: 321, w: 26, h: 249, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b10_r1", x: 1890, y: 321, w: 26, h: 249, phase: "red", link: "m10_red" },
+    ],
+    switches: [
+      { id: "sw10_a1", x: 155, y: 640, phase: "amber", label: "AMBER I ↔ II" },
+      { id: "sw10_c1", x: 1410, y: 570, phase: "cyan", label: "CRYO FLOW" },
+    ],
+    monochords: [
+      { id: "m10_a", name: "Cascade Red Valve", x: 700, y: 247, w: 200, bridgePos: 0.65, baseFreq: 196,
+        targets: [t("m10_red", "red", 1, 4, "1 : 4  (Red)")] },
+      { id: "m10_b", name: "Cascade Amber Array", x: 720, y: 502, w: 200, bridgePos: 0.25, baseFreq: 220,
+        targets: [
+          t("m10_amb", "amber", 3, 4, "3 : 4  (Amber)"),
+          t("m10_cyan", "cyan", 1, 2, "1 : 2  (Cyan)"),
+        ] },
+    ],
+    checkpoints: [{ id: "cp10a", x: 640, y: 570 }, { id: "cp10b", x: 1265, y: 570 }],
+    exit: { x: 2095, y: 508 },
+    props: [
+      { type: "canister", x: 80, y: 640 }, { type: "canister", x: 960, y: 570 },
+      { type: "canister", x: 2005, y: 570 }, { type: "lamp", x: 800, y: 170 }, { type: "lamp", x: 2045, y: 410 },
+    ],
+    pipes: [
+      { phase: "red", link: "m10_red", points: [[800, 265], [800, 215], [1903, 215], [1903, 321]] },
+      { phase: "cyan", link: "m10_cyan", points: [[820, 520], [820, 680], [1813, 680], [1813, 570]] },
+    ],
+  });
 })();
