@@ -4,7 +4,8 @@ A 2D atmospheric puzzle-platformer set inside a sealed cryogenic storage vault f
 
 ## Play
 
-Open `index.html` directly in any modern browser — no build step or server required (works offline via `file://` and on GitHub Pages).
+- **Live Demo (GitHub Pages):** [https://nithyasree231822-ctrl.github.io/FRESNEL_BELLOWS/](https://nithyasree231822-ctrl.github.io/FRESNEL_BELLOWS/)
+- **Local:** Open `index.html` directly in any modern browser — no build step or server required (works offline via `file://`).
 
 ## Controls
 | Key / Action | Effect |
