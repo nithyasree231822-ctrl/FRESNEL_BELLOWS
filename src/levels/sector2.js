@@ -170,4 +170,52 @@
       { phase: "cyan", link: "m8_cyan", points: [[880, 325], [880, 250], [1633, 250], [1633, 341]] },
     ],
   });
+
+// CHAMBER 09 — Sublimation Deck
+  reg({
+    id: "c9", code: "CHAMBER 09", name: "Sublimation Deck",
+    subtitle: "Freeze a soaring staircase of Cyan phantom ledges to reach the upper thermal core.",
+    hint: "Flip Cryo Flow HIGH first, climb the cyan ice steps, then lock RED 2 : 5.",
+    worldW: 2080, worldH: 830, spawn: { x: 95, y: 580 },
+    sealsRequired: ["cyan", "red"],
+    platforms: [
+      { x: 20, y: 630, w: 420, h: 200, style: "steel" },
+      { x: 480, y: 560, w: 120, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 645, y: 480, w: 120, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 810, y: 400, w: 120, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 970, y: 340, w: 340, h: 26, style: "ice" },
+      { x: 980, y: 630, w: 320, h: 200, style: "steel" },
+      { x: 1470, y: 600, w: 590, h: 230, style: "steel" },
+      { x: 1470, y: 310, w: 590, h: 26, style: "beam" },
+      { x: -20, y: 0, w: 40, h: 830, style: "wall" },
+      { x: 2050, y: 0, w: 50, h: 830, style: "wall" },
+    ],
+    fractures: [
+      { id: "f9a", x: 1300, y: 630, w: 85, h: 22 },
+      { id: "f9b", x: 1385, y: 630, w: 85, h: 22 },
+    ],
+    barriers: [
+      { id: "b9_c1", x: 1580, y: 336, w: 26, h: 264, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b9_r1", x: 1680, y: 336, w: 26, h: 264, phase: "red", link: "m9_red" },
+    ],
+    switches: [
+      { id: "sw9_c1", x: 340, y: 630, phase: "cyan", label: "CRYO FLOW" },
+    ],
+    monochords: [
+      { id: "m9_c", name: "Sublimation Condenser", x: 145, y: 562, w: 165, bridgePos: 0.72, baseFreq: 261.6,
+        targets: [t("m9_cyan", "cyan", 1, 2, "1 : 2  (Cyan)")] },
+      { id: "m9_r", name: "Upper Thermal Core", x: 1035, y: 272, w: 195, bridgePos: 0.68, baseFreq: 196,
+        targets: [t("m9_red", "red", 2, 5, "2 : 5  (Red)")] },
+    ],
+    checkpoints: [{ id: "cp9", x: 1125, y: 630 }],
+    exit: { x: 1905, y: 538 },
+    props: [
+      { type: "canister", x: 80, y: 630 }, { type: "canister", x: 1035, y: 630 },
+      { type: "lamp", x: 1130, y: 195 }, { type: "lamp", x: 1870, y: 420 },
+    ],
+    pipes: [
+      { phase: "cyan", link: "m9_cyan", points: [[227, 580], [227, 700], [1593, 700], [1593, 600]] },
+      { phase: "red", link: "m9_red", points: [[1132, 290], [1132, 225], [1693, 225], [1693, 336]] },
+    ],
+  });
 })();
