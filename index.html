@@ -178,8 +178,18 @@
     <div id="levels-overlay" class="overlay hidden">
       <div class="modal-card">
         <div class="modal-header">
-          <h2>Select Vault Chamber</h2>
+          <div>
+            <h2>Select Vault Chamber</h2>
+            <p class="modal-sub" id="levels-progress">0 / 20 CHAMBERS UNSEALED</p>
+          </div>
           <button id="btn-levels-close" class="hud-btn">✕</button>
+        </div>
+        <div class="sector-tabs" id="sector-tabs">
+          <button type="button" class="sector-tab active" data-sector="all">ALL (20)</button>
+          <button type="button" class="sector-tab" data-sector="Sector I">I · 01–05</button>
+          <button type="button" class="sector-tab" data-sector="Sector II">II · 06–10</button>
+          <button type="button" class="sector-tab" data-sector="Sector III">III · 11–15</button>
+          <button type="button" class="sector-tab" data-sector="Sector IV">IV · 16–20</button>
         </div>
         <div id="levels-grid" class="levels-grid"></div>
       </div>
@@ -250,10 +260,16 @@
         </div>
       </div>
     </div>
+    <!-- Smooth chamber frost transition curtain -->
+    <div id="transition-veil" class="transition-veil" aria-hidden="true"></div>
   </div>
 
   <script src="src/audio.js"></script>
-  <script src="src/levels.js"></script>
+  <script src="src/levels/core.js"></script>
+  <script src="src/levels/sector1.js"></script>
+  <script src="src/levels/sector2.js"></script>
+  <script src="src/levels/sector3.js"></script>
+  <script src="src/levels/sector4.js"></script>
   <script src="src/renderer.js"></script>
   <script src="src/game.js"></script>
 </body>
