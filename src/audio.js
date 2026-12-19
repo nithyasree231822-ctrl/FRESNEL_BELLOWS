@@ -251,6 +251,43 @@
         this._pluckVoice(f, 1.8, 0.15, i * 0.09);
       });
     }
+
+    tunerOpen() {
+      this.unlock();
+      if (!this.ctx || this.muted) return;
+      this._pluckVoice(523.25, 0.45, 0.11, 0);
+      this._pluckVoice(659.25, 0.55, 0.10, 0.05);
+      this._pluckVoice(783.99, 0.70, 0.08, 0.10);
+    }
+
+    bellowsExhale() {
+      if (!this.ctx || this.muted) return;
+      this.noiseBurst(0.45, 1100, 0.09);
+    }
+
+    harmonicCombo(step = 0) {
+      this.unlock();
+      if (!this.ctx || this.muted) return;
+      const scale = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 659.25];
+      const f = scale[Math.min(scale.length - 1, Math.max(0, step))];
+      this._pluckVoice(f, 1.2, 0.18, 0);
+      this._pluckVoice(f * 1.5, 1.4, 0.12, 0.05);
+    }
+
+    uiClick() {
+      this.unlock();
+      if (!this.ctx || this.muted) return;
+      this._pluckVoice(660, 0.09, 0.07, 0);
+    }
+
+    finaleFanfare() {
+      this.unlock();
+      if (!this.ctx || this.muted) return;
+      this.noiseBurst(0.7, 900, 0.14);
+      [196, 246.94, 293.66, 392, 493.88, 587.33, 783.99].forEach((f, i) => {
+        this._pluckVoice(f, 2.4, 0.15, i * 0.11);
+      });
+    }
   }
 
   FB.audio = new CryoAudio();
