@@ -122,4 +122,55 @@
       { phase: "amber", link: "m2_amb", points: [[237, 540], [237, 650], [1179, 650], [1179, 590]] },
     ],
   });
+
+// CHAMBER 03 — Sub-Zero Inversion
+  reg({
+    id: "c3", code: "CHAMBER 03", name: "Sub-Zero Inversion",
+    subtitle: "Cyan LOW keeps walls solid. Cyan HIGH opens walls and freezes dashed ice bridges!",
+    hint: "Activate the Cyan valve [E] or tune 1 : 2 to freeze the phantom chasm bridge.",
+    worldW: 1960, worldH: 790, spawn: { x: 95, y: 530 },
+    sealsRequired: ["cyan", "red"],
+    platforms: [
+      { x: 20, y: 580, w: 390, h: 210, style: "steel" },
+      { x: 760, y: 540, w: 280, h: 250, style: "steel" },
+      { x: 820, y: 345, w: 280, h: 26, style: "ice" },
+      { x: 1380, y: 540, w: 560, h: 250, style: "steel" },
+      { x: 1380, y: 270, w: 560, h: 26, style: "beam" },
+      { x: 465, y: 560, w: 120, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 625, y: 540, w: 100, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1090, y: 540, w: 115, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1240, y: 540, w: 110, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 760, y: 440, w: 80, h: 22, style: "ice" },
+      { x: -20, y: 0, w: 40, h: 790, style: "wall" },
+      { x: 1930, y: 0, w: 50, h: 790, style: "wall" },
+    ],
+    fractures: [
+      { id: "f3a", x: 1100, y: 345, w: 85, h: 22 },
+      { id: "f3b", x: 1185, y: 345, w: 85, h: 22 },
+    ],
+    barriers: [
+      { id: "b3_c1", x: 1525, y: 296, w: 28, h: 244, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b3_r1", x: 1620, y: 296, w: 28, h: 244, phase: "red", link: "m3_red" },
+    ],
+    switches: [
+      { id: "sw3_c1", x: 160, y: 580, phase: "cyan", label: "CRYO FLOW" },
+    ],
+    monochords: [
+      { id: "m3_a", name: "Cryo Condenser Array", x: 205, y: 512, w: 170, bridgePos: 0.72, baseFreq: 246.94,
+        targets: [t("m3_cyan", "cyan", 1, 2, "1 : 2  (Freeze)")] },
+      { id: "m3_b", name: "Core Thermal Valve", x: 875, y: 277, w: 185, bridgePos: 0.2, baseFreq: 220,
+        targets: [t("m3_red", "red", 3, 4, "3 : 4  (Fourth)")] },
+    ],
+    checkpoints: [{ id: "cp3", x: 925, y: 540 }],
+    exit: { x: 1795, y: 478 },
+    props: [
+      { type: "canister", x: 80, y: 580 }, { type: "canister", x: 800, y: 540 },
+      { type: "canister", x: 1445, y: 540 }, { type: "lamp", x: 290, y: 430 },
+      { type: "lamp", x: 965, y: 210 }, { type: "lamp", x: 1745, y: 390 },
+    ],
+    pipes: [
+      { phase: "cyan", link: "m3_cyan", points: [[290, 530], [290, 650], [1539, 650], [1539, 540]] },
+      { phase: "red", link: "m3_red", points: [[967, 297], [967, 230], [1634, 230], [1634, 296]] },
+    ],
+  });
 })();
