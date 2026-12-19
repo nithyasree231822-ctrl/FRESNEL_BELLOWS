@@ -884,3 +884,65 @@ html, body {
   .objective-banner { top: 68px; font-size: 11.5px; }
   .controls-bar { display: none; }
 }
+
+/* Sector filter tabs & chamber progress */
+.modal-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ok);
+  margin-top: 3px;
+}
+
+.sector-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sector-tab {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(154, 224, 255, 0.24);
+  background: rgba(8, 25, 39, 0.78);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sector-tab:hover {
+  border-color: var(--cyan);
+  color: var(--text-main);
+}
+
+.sector-tab.active {
+  background: linear-gradient(135deg, rgba(0, 146, 179, 0.9), rgba(43, 228, 255, 0.85));
+  color: #031521;
+  border-color: #a9f4ff;
+  box-shadow: 0 0 14px rgba(43, 228, 255, 0.35);
+}
+
+.levels-grid {
+  max-height: 54vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Smooth frost iris transition curtain */
+.transition-veil {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(160, 240, 255, 0.18), rgba(3, 12, 22, 0.96) 72%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  z-index: 60;
+}
+
+.transition-veil.show {
+  opacity: 1;
+}
