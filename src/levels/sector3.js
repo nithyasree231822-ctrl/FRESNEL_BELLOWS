@@ -203,4 +203,59 @@
       { phase: "cyan", link: "m14_cyan", points: [[780, 510], [780, 670], [1943, 670], [1943, 580]] },
     ],
   });
+
+// CHAMBER 15 — Octave Well
+  reg({
+    id: "c15", code: "CHAMBER 15", name: "Octave Well",
+    subtitle: "Sector III climax: one deep acoustic shaft tuned to 1:2, 1:3, and 1:4.",
+    hint: "Master the Octave Well Monochord to drop all three concentric iris barriers.",
+    worldW: 2040, worldH: 850, spawn: { x: 95, y: 560 },
+    sealsRequired: ["red", "amber", "cyan"],
+    platforms: [
+      { x: 20, y: 610, w: 360, h: 240, style: "steel" },
+      { x: 560, y: 670, w: 620, h: 180, style: "steel" },
+      { x: 560, y: 430, w: 210, h: 24, style: "ice" },
+      { x: 970, y: 430, w: 210, h: 24, style: "ice" },
+      { x: 1360, y: 560, w: 660, h: 290, style: "steel" },
+      { x: 1360, y: 280, w: 660, h: 26, style: "beam" },
+      { x: 400, y: 590, w: 130, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1210, y: 560, w: 120, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: -20, y: 0, w: 40, h: 850, style: "wall" },
+      { x: 2010, y: 0, w: 50, h: 850, style: "wall" },
+    ],
+    movingPlatforms: [
+      { id: "mp15_1", x: 825, y: 540, w: 100, h: 18, x1: 825, y1: 645, x2: 825, y2: 435, speed: 0.50 },
+    ],
+    fractures: [
+      { id: "f15a", x: 380, y: 635, w: 90, h: 22 }, { id: "f15b", x: 470, y: 635, w: 90, h: 22 },
+      { id: "f15c", x: 1180, y: 620, w: 90, h: 22 }, { id: "f15d", x: 1270, y: 620, w: 90, h: 22 },
+    ],
+    barriers: [
+      { id: "b15_a1", x: 1470, y: 306, w: 26, h: 254, phase: "amber", group: 1 },
+      { id: "b15_c1", x: 1555, y: 306, w: 26, h: 254, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b15_r1", x: 1640, y: 306, w: 26, h: 254, phase: "red", link: "m15_red" },
+    ],
+    switches: [
+      { id: "sw15_c1", x: 250, y: 610, phase: "cyan", label: "CRYO FLOW" },
+      { id: "sw15_a1", x: 1405, y: 560, phase: "amber", label: "AMBER I ↔ II" },
+    ],
+    monochords: [
+      { id: "m15_well", name: "Octave Well Master String", x: 645, y: 602, w: 240, bridgePos: 0.65, baseFreq: 196,
+        targets: [
+          t("m15_red", "red", 1, 2, "1 : 2  (Red)"),
+          t("m15_amb", "amber", 1, 3, "1 : 3  (Amber)"),
+          t("m15_cyan", "cyan", 1, 4, "1 : 4  (Cyan)"),
+        ] },
+    ],
+    checkpoints: [{ id: "cp15", x: 1090, y: 430 }],
+    exit: { x: 1865, y: 498 },
+    props: [
+      { type: "canister", x: 80, y: 610 }, { type: "canister", x: 1095, y: 670 },
+      { type: "lamp", x: 875, y: 260 }, { type: "lamp", x: 1865, y: 390 },
+    ],
+    pipes: [
+      { phase: "red", link: "m15_red", points: [[765, 620], [765, 760], [1653, 760], [1653, 560]] },
+      { phase: "cyan", link: "m15_cyan", points: [[765, 620], [765, 730], [1568, 730], [1568, 560]] },
+    ],
+  });
 })();
