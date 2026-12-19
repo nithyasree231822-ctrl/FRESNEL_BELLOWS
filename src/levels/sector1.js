@@ -237,4 +237,65 @@
       { phase: "amber", link: "m4_amb", points: [[900, 480], [900, 655], [1483, 655], [1483, 530]] },
     ],
   });
+
+// CHAMBER 05 — Fracture Gallery
+  reg({
+    id: "c5", code: "CHAMBER 05", name: "Fracture Gallery",
+    subtitle: "Ride moving cryo-bridges above shattering frost fissures and lock 3 : 4 & 2 : 5.",
+    hint: "Use the lifts to reach upper valves. RED needs 3 : 4; CYAN unlocks on 2 : 5.",
+    worldW: 2220, worldH: 830, spawn: { x: 90, y: 550 },
+    sealsRequired: ["red", "amber", "cyan"],
+    platforms: [
+      { x: 20, y: 600, w: 300, h: 230, style: "steel" },
+      { x: 740, y: 570, w: 280, h: 260, style: "steel" },
+      { x: 740, y: 360, w: 280, h: 24, style: "ice" },
+      { x: 1460, y: 600, w: 740, h: 230, style: "steel" },
+      { x: 40, y: 375, w: 255, h: 24, style: "ice" },
+      { x: 1185, y: 450, w: 120, h: 22, style: "cyan-phase", solidWhenCyanHigh: true },
+      { x: 1520, y: 315, w: 660, h: 26, style: "beam" },
+      { x: -20, y: 0, w: 40, h: 830, style: "wall" },
+      { x: 2190, y: 0, w: 50, h: 830, style: "wall" },
+    ],
+    fractures: [
+      { id: "f5a", x: 320, y: 600, w: 70, h: 22 }, { id: "f5b", x: 390, y: 600, w: 70, h: 22 },
+      { id: "f5c", x: 460, y: 600, w: 70, h: 22 }, { id: "f5d", x: 530, y: 600, w: 70, h: 22 },
+      { id: "f5e", x: 600, y: 600, w: 70, h: 22 }, { id: "f5f", x: 670, y: 600, w: 70, h: 22 },
+      { id: "f5g", x: 1020, y: 600, w: 88, h: 22 }, { id: "f5h", x: 1108, y: 600, w: 88, h: 22 },
+      { id: "f5i", x: 1196, y: 600, w: 88, h: 22 }, { id: "f5j", x: 1284, y: 600, w: 88, h: 22 },
+      { id: "f5k", x: 1372, y: 600, w: 88, h: 22 },
+    ],
+    movingPlatforms: [
+      { id: "mp5_1", x: 370, y: 500, w: 125, h: 20, x1: 345, y1: 500, x2: 590, y2: 500, speed: 0.44 },
+      { id: "mp5_2", x: 245, y: 520, w: 80, h: 18, x1: 245, y1: 565, x2: 245, y2: 390, speed: 0.50 },
+      { id: "mp5_3", x: 1070, y: 370, w: 120, h: 20, x1: 1045, y1: 370, x2: 1320, y2: 370, speed: 0.48 },
+      { id: "mp5_4", x: 960, y: 510, w: 82, h: 18, x1: 960, y1: 545, x2: 960, y2: 375, speed: 0.46 },
+    ],
+    barriers: [
+      { id: "b5_a1", x: 880, y: 400, w: 26, h: 170, phase: "amber", group: 1 },
+      { id: "b5_c1", x: 1620, y: 341, w: 26, h: 259, phase: "cyan", openWhenCyanHigh: true },
+      { id: "b5_a2", x: 1710, y: 341, w: 26, h: 259, phase: "amber", group: 2 },
+      { id: "b5_r1", x: 1800, y: 341, w: 26, h: 259, phase: "red", link: "m5_red" },
+    ],
+    switches: [
+      { id: "sw5_a1", x: 785, y: 570, phase: "amber", label: "AMBER I ↔ II" },
+      { id: "sw5_a2", x: 1525, y: 600, phase: "amber", label: "AMBER I ↔ II" },
+    ],
+    monochords: [
+      { id: "m5_red", name: "West Gallery Red Valve", x: 68, y: 307, w: 175, bridgePos: 0.28, baseFreq: 207.65,
+        targets: [t("m5_red", "red", 3, 4, "3 : 4  (Fourth)")] },
+      { id: "m5_cyan", name: "Spire Cryo-Ratio Array", x: 775, y: 292, w: 195, bridgePos: 0.72, baseFreq: 246.94,
+        targets: [t("m5_cyan", "cyan", 2, 5, "2 : 5  (Cryo)")] },
+    ],
+    checkpoints: [{ id: "cp5a", x: 840, y: 570 }, { id: "cp5b", x: 1575, y: 600 }],
+    exit: { x: 2020, y: 538 },
+    props: [
+      { type: "canister", x: 75, y: 600 }, { type: "canister", x: 950, y: 570 },
+      { type: "canister", x: 1910, y: 600 }, { type: "lamp", x: 155, y: 240 },
+      { type: "lamp", x: 870, y: 230 }, { type: "lamp", x: 1980, y: 450 },
+    ],
+    pipes: [
+      { phase: "red", link: "m5_red", points: [[155, 325], [155, 200], [1813, 200], [1813, 341]] },
+      { phase: "cyan", link: "m5_cyan", points: [[872, 310], [872, 240], [1633, 240], [1633, 341]] },
+    ],
+  });
 })();
