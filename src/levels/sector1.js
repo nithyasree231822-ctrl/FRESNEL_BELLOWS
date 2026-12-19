@@ -55,4 +55,71 @@
       { phase: "red", link: "m1_red", points: [[325, 510], [325, 625], [1224, 625], [1224, 560]] },
     ],
   });
+
+  // CHAMBER 02 — Bellows of Duality
+  reg({
+    id: "c2",
+    code: "CHAMBER 02",
+    name: "Bellows of Duality",
+    subtitle: "Amber gates alternate globally: every Amber pulse flips SET I ↔ SET II.",
+    hint: "Tune 2 : 3 [RED] on the upper balcony, then toggle Amber switches [E] to open SET I.",
+    worldW: 1840,
+    worldH: 780,
+    spawn: { x: 100, y: 540 },
+    sealsRequired: ["red", "amber"],
+    platforms: [
+      { x: 20, y: 590, w: 360, h: 190, style: "steel" },
+      { x: 520, y: 590, w: 420, h: 190, style: "steel" },
+      { x: 520, y: 340, w: 390, h: 28, style: "ice" },
+      { x: 1070, y: 340, w: 310, h: 28, style: "ice" },
+      { x: 1120, y: 590, w: 690, h: 190, style: "steel" },
+      { x: 940, y: 120, w: 32, h: 248, style: "wall" },
+      { x: -20, y: 0, w: 40, h: 780, style: "wall" },
+      { x: 1810, y: 0, w: 50, h: 780, style: "wall" },
+    ],
+    fractures: [
+      { id: "f2a", x: 380, y: 590, w: 70, h: 22 },
+      { id: "f2b", x: 450, y: 590, w: 70, h: 22 },
+      { id: "f2c", x: 940, y: 590, w: 90, h: 22 },
+      { id: "f2d", x: 1030, y: 590, w: 90, h: 22 },
+    ],
+    movingPlatforms: [
+      { id: "mp2_1", x: 945, y: 540, w: 110, h: 20, x1: 945, y1: 560, x2: 945, y2: 350, speed: 0.42 },
+    ],
+    barriers: [
+      { id: "b2_a1", x: 1165, y: 368, w: 28, h: 222, phase: "amber", group: 1 },
+      { id: "b2_a2", x: 710, y: 165, w: 26, h: 175, phase: "amber", group: 2 },
+      { id: "b2_red", x: 1475, y: 368, w: 28, h: 222, phase: "red", link: "m2_red" },
+    ],
+    switches: [
+      { id: "sw2_a1", x: 660, y: 590, phase: "amber", label: "AMBER I ↔ II" },
+      { id: "sw2_a2", x: 1220, y: 340, phase: "amber", label: "AMBER I ↔ II" },
+    ],
+    monochords: [
+      {
+        id: "m2", name: "Duality Harmonic Rail",
+        x: 560, y: 272, w: 185, bridgePos: 0.18, baseFreq: 220,
+        targets: [t("m2_red", "red", 2, 3, "2 : 3  (Fifth)")],
+      },
+      {
+        id: "m2b", name: "Amber Pulse Resonator",
+        x: 155, y: 522, w: 165, bridgePos: 0.76, baseFreq: 174.6,
+        targets: [t("m2_amb", "amber", 1, 2, "1 : 2  (Pulse)")],
+      },
+    ],
+    checkpoints: [{ id: "cp2", x: 1320, y: 340 }],
+    exit: { x: 1665, y: 528 },
+    props: [
+      { type: "canister", x: 90, y: 590 },
+      { type: "canister", x: 830, y: 590 },
+      { type: "canister", x: 1370, y: 590 },
+      { type: "lamp", x: 235, y: 440 },
+      { type: "lamp", x: 650, y: 200 },
+      { type: "lamp", x: 1610, y: 430 },
+    ],
+    pipes: [
+      { phase: "red", link: "m2_red", points: [[652, 292], [652, 312], [1489, 312], [1489, 368]] },
+      { phase: "amber", link: "m2_amb", points: [[237, 540], [237, 650], [1179, 650], [1179, 590]] },
+    ],
+  });
 })();
